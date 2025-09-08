@@ -88,9 +88,6 @@ def ops(expression):
     # Don't you see any potential improvements in the second pass? 
     
     
-    
-    
-    
             
             
     
@@ -114,12 +111,19 @@ def calc(expression):
     """ Works for paranthesis input, not like ops(). So, this is a more advanced calculator.
     We reuse the parse() function from above and also the ops() function from above.
     
-    This function can handle nested parentheses as well.
-    The basic idea is to find the innermost parentheses, evaluate the expression inside it using ops(),
-    and replace the parentheses with the result. Repeat until there are no more parentheses.
+    The key feature of this function is that this can handle nested parentheses as well.
     
-    Then, evaluate the final expression using ops(). The logic is similar to the ops() function above. So, in order to 
-    comprehend the code below, you should first understand the ops() function above.
+    The basic idea is to find the innermost parentheses, evaluate the expression inside it using ops(),
+    and replace the parentheses with the result. Repeat until there are no more parentheses. 
+    
+    Finding matching parentheses can be tricky, but we can do it by finding the first closing parenthesis and 
+    then looking backwards for the corresponding opening parenthesis. This ensures we always evaluate the innermost 
+    expression first, which is the correct order of operations. We repeat this process until there are no more 
+    parentheses left in the expression.
+    
+    After all iteratoins, we evaluate the final expression using ops(). The logic is similar to the ops() function above.
+    So, in order to comprehend the code below, you should first understand the ops() function above.
+    
     
     Args:
         expression : user side input ex: "( 3 + 5 ) * 2 - ( 8 / 4 )"
@@ -133,11 +137,12 @@ def calc(expression):
         int or float : The result of the arithmetic operation. Type depends on the operands' types.
     """
     while '(' in expression:
-        # Find the innermost parentheses
+        # Find the innermost right parentheses
         close_idx = expression.index(')')
-        # Find the corresponding opening parenthesis for the found closing parenthesis above, line 135.
+        # Find the corresponding left parenthesis for the found right parenthesis above.
         open_idx = max(i for i in range(close_idx) if expression[i] == '(')
-        # Evaluate the expression inside the parentheses and replace it in the original expression
+        # Evaluate the expression inside the parentheses and replace it in the original expression.
+        # This line is very similar to the logic in the ops() function above, line 65.
         expression = expression[:open_idx] + str(ops(expression[open_idx + 1:close_idx])) + expression[close_idx + 1:]
     
     #After the while loop, there should be no parentheses left in the expression.
@@ -145,7 +150,9 @@ def calc(expression):
     return ops(expression)
     # End of calc() function
     
-
+# Main program loop
+print("eungryee's Summer Project.") 
+print( "Calculator : 2025.08.16 ~ 09.08" )
 while True:
     user = input("Enter an expression (or 'f' to quit): ")
     if user.lower() == 'f':
